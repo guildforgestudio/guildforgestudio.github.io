@@ -243,19 +243,6 @@
   .foot a { color: var(--text-2); }
   .foot-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 
-  /* ----------------------------------------------------- black friday -- */
-  /* Shown only while the offer is coming or running: the script at the bottom decides, by the visitor's clock. */
-  .bf-bar { border-bottom: 1px solid var(--ember-line); background: linear-gradient(90deg, rgba(255, 106, 31, 0.2), rgba(255, 106, 31, 0.06) 60%, transparent), var(--s1); }
-  .bf-bar .wrap { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; min-height: 52px; padding-block: 10px; font-size: 15px; text-align: center; }
-  .bf-bar b { font: 800 16px/1 var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ember); margin-right: 4px; }
-  .bf-wheel { display: inline-block; font-size: 20px; animation: bf-spin 6s linear infinite; }
-  .bf-time { font: 600 13px/1 var(--mono); color: var(--ember-hot); padding: 5px 9px; border-radius: 999px; border: 1px solid var(--ember-line); background: var(--ember-soft); }
-  .bf-bar .btn { padding: 8px 14px; font-size: 14px; }
-  .bf-plans { margin-top: 18px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--ember-line); background: var(--ember-soft); color: var(--text); font-size: 16px; }
-  @keyframes bf-spin { to { transform: rotate(360deg); } }
-  /* .btn and .wrap set a display, which would otherwise beat the hidden attribute. */
-  .bf-bar[hidden], .bf-bar .btn[hidden], .bf-plans[hidden] { display: none; }
-
   /* --------------------------------------------------------- reveals -- */
   .anim .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--out), transform 0.7s var(--out); }
   .anim .reveal.is-in { opacity: 1; transform: none; }
@@ -300,15 +287,6 @@
     </nav>
   </div>
 </header>
-<div class="bf-bar" id="bf-bar" hidden>
-  <div class="wrap">
-    <span class="bf-wheel" aria-hidden="true">🎡</span>
-    <span><b>Black Friday</b><span id="bf-text"></span></span>
-    <span class="bf-time" id="bf-time"></span>
-    <a class="btn" data-app id="bf-cta" href="https://guildforge-q60l.onrender.com/app/" hidden>Spin the wheel</a>
-  </div>
-</div>
-
 <div class="hero" id="top">
   <canvas id="embers" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
@@ -505,7 +483,6 @@
       <span class="eyebrow">Plans</span>
       <h2>Start free. Pay once it's running your community</h2>
       <p>Every plan gets the full builder. What changes is how many servers you run, and how much armour is switched on.</p>
-      <p class="bf-plans" id="bf-plans" hidden>🎡 <strong>Black Friday:</strong> spin the wheel in GuildForge for up to 50% off Pro or Max, monthly or yearly. Every spin wins. Until Monday 30 November, 23:59 Greek time.</p>
     </div>
     <div class="plans">
       <div class="plan reveal">
@@ -899,49 +876,6 @@
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
 
     items.forEach(function (el) { observer.observe(el); });
-  })();
-  /*
-   * Black Friday. The wheel itself is in the app, and the server decides when
-   * it is open; this only tells visitors, by their own clock, that it is
-   * coming or running. Nothing is sent anywhere and nothing is stored.
-   */
-  (function () {
-    var START = Date.parse("2026-11-21T00:00:00+02:00");
-    var END = Date.parse("2026-12-01T00:00:00+02:00");
-    var TEASE_FROM = START - 7 * 86400000;
-    var bar = document.getElementById("bf-bar");
-    var text = document.getElementById("bf-text");
-    var time = document.getElementById("bf-time");
-    var cta = document.getElementById("bf-cta");
-    var plans = document.getElementById("bf-plans");
-    if (!bar || !text || !time || !cta) return;
-
-    function left(ms) {
-      var m = Math.max(0, Math.floor(ms / 60000));
-      var d = Math.floor(m / 1440);
-      var h = Math.floor((m % 1440) / 60);
-      return d > 0 ? d + "d " + h + "h" : h > 0 ? h + "h " + (m % 60) + "m" : (m % 60) + "m";
-    }
-
-    function show() {
-      var now = Date.now();
-      if (now < TEASE_FROM || now >= END) {
-        bar.hidden = true;
-        if (plans) plans.hidden = true;
-        return now < TEASE_FROM;
-      }
-      var live = now >= START;
-      bar.hidden = false;
-      text.textContent = live
-        ? " is on: one free spin in GuildForge, up to 50% off Pro or Max. Every spin wins."
-        : " starts soon: spin the wheel in GuildForge for up to 50% off.";
-      time.textContent = live ? "ends in " + left(END - now) : "starts in " + left(START - now);
-      cta.hidden = !live;
-      if (plans) plans.hidden = !live;
-      return true;
-    }
-
-    if (show()) setInterval(show, 30000);
   })();
 </script>
 </body>

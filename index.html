@@ -251,10 +251,32 @@
   .hero .rise:nth-child(3) { animation-delay: 0.16s; }
   @keyframes rise { from { opacity: 0; transform: translateY(0.3em); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 
+
+  /* ------------------------------------------------------- Christmas --
+     Shown only while <html> has data-season, which the script at the end
+     sets by date. Delete this block and that script to remove it.
+     ------------------------------------------------------------------ */
+  .season { display: none; }
+  [data-season] .season { display: block; }
+  [data-season] .mark { position: relative; }
+  [data-season] .mark::before { content: ""; position: absolute; left: -9px; top: -11px; width: 25px; height: 20px; transform: rotate(-18deg); z-index: 1;
+    background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 42'%3E%3Cpath d='M9 32C10 14 22 4 34 6c8 1 12 8 11 17-3-5-6-6-9-5 3 4 5 9 5 14z' fill='%23d3303a'/%3E%3Crect x='4' y='29' width='41' height='10' rx='5' fill='%23fff'/%3E%3Ccircle cx='45' cy='25' r='5' fill='%23fff'/%3E%3C/svg%3E"); }
+  .lights { position: absolute; left: 0; right: 0; top: 100%; height: 40px; overflow: hidden; pointer-events: none;
+    background: repeat-x 0 0 / 72px 16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 16'%3E%3Cpath d='M0 0Q36 26 72 0' fill='none' stroke='%2334343b' stroke-width='1.5'/%3E%3C/svg%3E"); }
+  .lights i { position: absolute; top: 12px; width: 9px; height: 14px; margin-left: -4.5px; border-radius: 45% 45% 50% 50%; background: var(--bulb); box-shadow: 0 2px 16px 1px var(--bulb);
+    animation: twinkle 3s ease-in-out infinite; }
+  .lights i::before { content: ""; position: absolute; left: 2px; top: -3px; width: 5px; height: 4px; border-radius: 1px; background: var(--line-3); }
+  @keyframes twinkle { 50% { opacity: 0.4; box-shadow: none; } }
+  .season-note { margin-bottom: 22px; font: 700 clamp(20px, 2vw, 25px)/1.15 var(--display); letter-spacing: 0.04em; color: #eaf2ff; }
+  #snow { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+  .snowbank { position: absolute; left: 0; bottom: -1px; z-index: -1; width: 100%; height: 130px; pointer-events: none; }
+  [data-season] .hero { padding-bottom: 168px; }
+  @media (max-width: 760px) { .snowbank { height: 90px; } [data-season] .hero { padding-bottom: 124px; } }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .anim .reveal { opacity: 1; transform: none; }
-    #embers { display: none; }
+    #embers, [data-season] #snow { display: none; }
   }
 </style>
 </head>
@@ -286,11 +308,19 @@
       <a class="btn" data-app href="https://guildforge-q60l.onrender.com/app/">Open GuildForge</a>
     </nav>
   </div>
+  <div class="season lights" id="lights" aria-hidden="true"></div>
 </header>
 <div class="hero" id="top">
   <canvas id="embers" aria-hidden="true"></canvas>
+  <canvas class="season" id="snow" aria-hidden="true"></canvas>
+  <svg class="season snowbank" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 78C200 52 380 96 640 84S1080 58 1440 74V130H0z" fill="#2b323e"/>
+    <g fill="#14241b"><path d="M88 92h4v-8h-4z" fill="#2a1a10"/><path d="M75 85L90 57L105 85z"/><path d="M78 70L90 44L102 70z"/><path d="M82 56L90 34L98 56z"/></g><g fill="#14241b"><path d="M140 96h4v-6h-4z" fill="#2a1a10"/><path d="M132 91L142 72L152 91z"/><path d="M134 81L142 63L150 81z"/><path d="M136 71L142 56L148 71z"/></g><g fill="#14241b"><path d="M298 88h4v-6h-4z" fill="#2a1a10"/><path d="M288 82L300 60L312 82z"/><path d="M291 71L300 50L309 71z"/><path d="M294 59L300 42L306 59z"/></g><g fill="#14241b"><path d="M1008 86h4v-7h-4z" fill="#2a1a10"/><path d="M996 80L1010 55L1024 80z"/><path d="M999 66L1010 43L1021 66z"/><path d="M1003 54L1010 34L1017 54z"/></g><g fill="#14241b"><path d="M1060 90h4v-5h-4z" fill="#2a1a10"/><path d="M1052 85L1062 67L1072 85z"/><path d="M1054 76L1062 59L1070 76z"/><path d="M1057 66L1062 52L1067 66z"/></g><g fill="#14241b"><path d="M1288 82h4v-9h-4z" fill="#2a1a10"/><path d="M1273 74L1290 44L1307 74z"/><path d="M1277 58L1290 30L1303 58z"/><path d="M1281 42L1290 18L1299 42z"/></g><g fill="#14241b"><path d="M1346 88h4v-6h-4z" fill="#2a1a10"/><path d="M1337 83L1348 62L1359 83z"/><path d="M1339 71L1348 52L1357 71z"/><path d="M1342 61L1348 44L1354 61z"/></g>
+    <path d="M0 100C240 74 420 116 720 104S1220 76 1440 98V130H0z" fill="#dfe8f5"/>
+  </svg>
   <div class="wrap hero-grid">
     <div>
+      <p class="season season-note" id="season-note"></p>
       <p class="eyebrow">AI Discord server builder</p>
       <h1><span class="rise">Build.</span><span class="rise">Protect.</span><span class="rise flame">Automate.</span></h1>
       <p class="thesis">Describe the Discord server you want. GuildForge designs the channels, roles and permissions, shows you the whole plan, and builds it — then keeps it running.</p>
@@ -876,6 +906,71 @@
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
 
     items.forEach(function (el) { observer.observe(el); });
+  })();
+
+  /*
+   * Christmas. By the visitor's own clock, on Greek time, and it takes itself
+   * down after Epiphany. Nothing is sent anywhere and nothing is stored.
+   */
+  (function () {
+    var FROM = Date.parse("2026-12-01T00:00:00+02:00");
+    var NEW_YEAR = Date.parse("2027-01-01T00:00:00+02:00");
+    var UNTIL = Date.parse("2027-01-07T00:00:00+02:00");
+    var now = Date.now();
+    if (now < FROM || now >= UNTIL) return;
+    document.documentElement.setAttribute("data-season", "christmas");
+    document.getElementById("season-note").textContent =
+      now < NEW_YEAR ? "Merry Christmas and a happy 2027" : "Happy New Year 2027";
+
+    // One bulb at the bottom of every loop of wire.
+    var lights = document.getElementById("lights");
+    var colours = ["#ff6a1f", "#4fb06d", "#e5484d", "#ffc48a"];
+    for (var i = 0; i < 54; i += 1) {
+      var bulb = document.createElement("i");
+      bulb.style.left = 36 + i * 72 + "px";
+      bulb.style.setProperty("--bulb", colours[i % colours.length]);
+      bulb.style.animationDelay = -(i % 5) * 0.6 + "s";
+      lights.appendChild(bulb);
+    }
+
+    // Snow comes down as the embers go up. Same rules: only while it is on screen.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var canvas = document.getElementById("snow");
+    var ctx = canvas.getContext("2d");
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var flakes = [];
+    var running = false;
+    var raf = 0;
+    function size() {
+      canvas.width = canvas.clientWidth * dpr;
+      canvas.height = canvas.clientHeight * dpr;
+    }
+    size();
+    window.addEventListener("resize", size);
+    var count = canvas.clientWidth < 760 ? 45 : 110;
+    for (var k = 0; k < count; k += 1) {
+      flakes.push({ x: Math.random(), y: Math.random(), r: 0.8 + Math.random() * 2, v: 0.35 + Math.random() * 0.6, t: Math.random() * 6.28 });
+    }
+    function frame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#eaf2ff";
+      for (var n = 0; n < flakes.length; n += 1) {
+        var f = flakes[n];
+        f.t += 0.012;
+        f.y += (f.v * dpr) / canvas.height;
+        if (f.y > 1) { f.y = -0.01; f.x = Math.random(); }
+        ctx.globalAlpha = 0.25 + f.r * 0.2;
+        ctx.beginPath();
+        ctx.arc(f.x * canvas.width + Math.sin(f.t) * 14 * dpr, f.y * canvas.height, f.r * dpr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (running) raf = requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(function (entries) {
+      var visible = entries[0].isIntersecting;
+      if (visible && !running) { running = true; raf = requestAnimationFrame(frame); }
+      if (!visible) { running = false; cancelAnimationFrame(raf); }
+    }).observe(canvas);
   })();
 </script>
 </body>
